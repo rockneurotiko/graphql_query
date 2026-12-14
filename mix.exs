@@ -13,7 +13,7 @@ defmodule GraphqlQuery.MixProject do
       version: @version,
       description:
         "GraphQL Query provides compile-time and runtime safety for your GraphQL queries and schemas in Elixir.",
-      elixir: "~> 1.14",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -37,12 +37,12 @@ defmodule GraphqlQuery.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:rustler_precompiled, "~> 0.8"},
-      {:rustler, "~> 0.36.0", optional: not (@dev? or @force_build?)},
-      {:nimble_options, "~> 1.1"},
-      {:req, "~> 0.5", optional: true},
+      {:rustler_precompiled, "~> 0.10"},
+      {:rustler, "~> 0.38.0", optional: not (@dev? or @force_build?)},
+      {:nimble_options, "~> 1.2"},
+      {:req, "~> 0.7", optional: true},
       {:jason, "~> 1.4", optional: true},
-      {:absinthe, "~> 1.7", optional: true},
+      {:absinthe, "~> 1.14", optional: true},
       {:plug, "~> 1.0", only: :test},
 
       # Development
