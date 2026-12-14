@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## [0.7.0]
 ### Changed
 - Minimum supported Elixir is now 1.17 and OTP 25. Elixir 1.20 / OTP 29 is now tested in CI.
 - Update dependencies: `rustler` 0.38, `rustler_precompiled` 0.10, `nimble_options` 1.2, `req` 0.7, `absinthe` 1.14.
