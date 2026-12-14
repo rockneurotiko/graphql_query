@@ -23,6 +23,8 @@ defmodule GraphqlQuery.Schema.Remote do
   """
 
   alias GraphqlQuery.Schema.Remote.HttpClient
+  # Only defined when the optional Req dependency is available
+  @compile {:no_warn_undefined, HttpClient}
 
   @default_schemas_dir "priv/graphql/schemas"
 

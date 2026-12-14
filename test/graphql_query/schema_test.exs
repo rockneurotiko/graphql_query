@@ -294,7 +294,7 @@ defmodule GraphqlQuery.SchemaTest do
       """
 
       assert {:error, errors} = Validator.validate(invalid_schema, "schema.graphql", nil, :schema)
-      assert length(errors) >= 1
+      assert errors != []
       assert Enum.any?(errors, &(&1.message =~ "syntax error"))
     end
 

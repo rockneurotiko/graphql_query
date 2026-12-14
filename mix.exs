@@ -13,7 +13,7 @@ defmodule GraphqlQuery.MixProject do
       version: @version,
       description:
         "GraphQL Query provides compile-time and runtime safety for your GraphQL queries and schemas in Elixir.",
-      elixir: "~> 1.14",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       deps: deps(),

@@ -28,12 +28,12 @@ jobs:
             elixir_version: "1.18"
           - otp_version: "26.2"
             elixir_version: "1.17"
+          # setup-beam has no OTP 25 builds for ubuntu-26.04 (ubuntu-latest)
           - otp_version: "25.3"
             elixir_version: "1.17"
-          - otp_version: "24.3"
-            elixir_version: "1.15"
+            os: ubuntu-24.04
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     name: test
     steps:
       - uses: actions/checkout@v4

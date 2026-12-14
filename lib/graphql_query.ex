@@ -1082,29 +1082,26 @@ defmodule GraphqlQuery do
       with {:ignore, ignore} when not ignore <- {:ignore, opts[:ignore]},
            result when result == :ok or (is_tuple(result) and elem(result, 0) == :ok) <-
              Validator.validate(query) do
-        case result do
-          :ok ->
-            query
+        diagnostics =
+          case result do
+            :ok ->
+              []
 
-          {:ok, warnings} ->
-            diagnostics =
+            {:ok, warnings} ->
               GraphqlQuery.Validator.emit_validation_diagnostics(
                 warnings,
                 unquote(warn_location),
                 :runtime,
                 query,
-                fn warning ->
-                  message = GraphqlQuery.format_warning(warning)
-                  %GraphqlQuery.ValidationError{message: message, locations: warning.locations}
-                end
+                &GraphqlQuery.warning_to_error/1
               )
+          end
 
-            Enum.each(diagnostics, fn {message, location} ->
-              GraphqlQuery.Logger.warning(message, location)
-            end)
-
-            query
+        for {message, location} <- diagnostics do
+          GraphqlQuery.Logger.warning(message, location)
         end
+
+        query
       else
         {:ignore, true} ->
           query
@@ -1216,6 +1213,11 @@ defmodule GraphqlQuery do
   def extract_query_text(%Document{} = doc), do: Document.format_query_with_fragments(doc)
   def extract_query_text(%Fragment{fragment: text}), do: text
   def extract_query_text(_), do: nil
+
+  @doc false
+  def warning_to_error(%ValidationWarning{} = warning) do
+    %ValidationError{message: format_warning(warning), locations: warning.locations}
+  end
 
   @doc """
   Formats a `GraphqlQuery.ValidationWarning` into a human-readable string.
