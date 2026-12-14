@@ -27,13 +27,13 @@ dependencies = [
 
 [[package]]
 name = "apollo-compiler"
-version = "1.33.2"
+version = "2.0.0-beta.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f2495824f38feed83efc42fa546fedcd1e3f1b283ad7b370628a53785c658df"
+checksum = "d349ee659af46508135d38caf8659708fa2918466e8154c088a112979d4557b3"
 dependencies = [
- "ahash",
  "apollo-parser",
  "ariadne",
+ "foldhash",
  "futures",
  "indexmap",
  "rowan",
@@ -46,9 +46,9 @@ dependencies = [
 
 [[package]]
 name = "apollo-parser"
-version = "0.8.7"
+version = "0.9.0-beta.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "61e7b65fce383a71e165834de0bc0fb44b84c840e174f0c5b3914ab76c88ff14"
+checksum = "0c2db9fefc848e4e765be75a055edff0250dcbb77e2ce125da32a5fb149ef1da"
 dependencies = [
  "memchr",
  "rowan",
@@ -146,6 +146,12 @@ name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
+
+[[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "futures"
