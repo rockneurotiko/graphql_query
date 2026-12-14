@@ -10,9 +10,9 @@ name = "graphql_query_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-rustler = { version = "0.36" }
+rustler = { version = "0.38" }
 apollo-compiler = "1.31"
-regex = "1.12"
+regex = "1.13"
 
 # And then, your features.
 [features]

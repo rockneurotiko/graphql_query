@@ -5,8 +5,6 @@ defmodule GraphqlQuery.Logger do
   In compile time it will use `IO.warn/2`, in runtime it will use `Logger.warning/2`.
   """
 
-  require Logger
-
   defmacro warning(message, location) do
     case __CALLER__.module do
       GraphqlQuery ->
