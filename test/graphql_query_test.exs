@@ -1048,7 +1048,7 @@ defmodule GraphqlQueryTest do
       ast =
         quote do
           import GraphqlQuery
-          ~GQL"{}"
+          ~GQL"{ user"
         end
 
       logs =
@@ -1058,7 +1058,7 @@ defmodule GraphqlQueryTest do
 
       assert logs =~ "warning"
       assert logs =~ "Validation errors"
-      assert logs =~ "syntax error: expected at least one Selection in Selection Set"
+      assert logs =~ "syntax error: expected R_CURLY, got EOF"
     end
 
     test "sigil 'c' option forces compile-time validation even with runtime option" do
@@ -1068,7 +1068,7 @@ defmodule GraphqlQueryTest do
             use GraphqlQuery, runtime: true
 
             def query_with_c_option do
-              ~GQL"{}"c
+              ~GQL"{ user"c
             end
           end
         end
@@ -1081,7 +1081,7 @@ defmodule GraphqlQueryTest do
       # Should have compile-time warnings despite runtime: true being set at module level
       assert logs =~ "warning"
       assert logs =~ "Validation errors"
-      assert logs =~ "syntax error: expected at least one Selection in Selection Set"
+      assert logs =~ "syntax error: expected R_CURLY, got EOF"
     end
   end
 

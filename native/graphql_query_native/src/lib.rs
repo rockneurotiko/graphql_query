@@ -260,7 +260,9 @@ fn extract_fragments_from_selection_set(selections: &[Selection], fragments: &mu
     for selection in selections {
         match selection {
             Selection::Field(field) => {
-                extract_fragments_from_selection_set(&field.selection_set, fragments);
+                if let Some(selection_set) = &field.selection_set {
+                    extract_fragments_from_selection_set(selection_set, fragments);
+                }
             }
             Selection::InlineFragment(inline_fragment) => {
                 extract_fragments_from_selection_set(&inline_fragment.selection_set, fragments);
@@ -447,12 +449,14 @@ fn collect_warnings_from_selection_set(
                 }
 
                 // Recurse into sub-selections
-                collect_warnings_from_selection_set(
-                    &node_field.selection_set,
-                    document,
-                    warnings,
-                    visited_fragments,
-                );
+                if let Some(selection_set) = &node_field.selection_set {
+                    collect_warnings_from_selection_set(
+                        selection_set,
+                        document,
+                        warnings,
+                        visited_fragments,
+                    );
+                }
             }
             executable::Selection::InlineFragment(inline) => {
                 collect_warnings_from_selection_set(
